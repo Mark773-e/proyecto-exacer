@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#003366">
+  <meta name="description" content="Simulador digital de práctica EXACER.">
+  <title>Simulador EXACER</title>
+  <link rel="stylesheet" href="./css/estilos.css">
+  <script src="./js/preguntas.js" defer></script>
+  <script src="./js/simulador.js" defer></script>
+</head>
+<body>
+  <main>
+    <section id="pantallaInicio" class="pantalla-inicio">
+      <div class="tarjeta-inicio">
+        <p class="eyebrow">SIMULADOR DIGITAL</p>
+        <h1>ABBA AMERICAN SCHOOL</h1>
+        <h2>Prepárate y pon a prueba tus conocimientos</h2>
+        <p class="intro">Lee cuidadosamente cada reactivo antes de responder.</p>
+        <ul class="lista-caracteristicas">
+          <li><span>100</span> reactivos.</li>
+          <li><span>90 minutos</span> de tiempo límite.</li>
+          <li>Preguntas y opciones aleatorias.</li>
+          <li>Calificación automática al finalizar.</li>
+        </ul>
+        <div class="aviso" role="note">Al iniciar el examen se solicitará activar la pantalla completa. Puedes continuar aunque tu navegador no permita activarla.</div>
+        <label for="nombreAlumno">Nombre del alumno</label>
+        <input type="text" id="nombreAlumno" maxlength="100" autocomplete="name" placeholder="Escribe tu nombre">
+        <p id="estadoBanco" class="estado-banco" aria-live="polite"></p>
+        <div class="acciones-inicio">
+          <button class="btn btn-principal" id="btnIniciar" type="button">Iniciar examen</button>
+          <button class="btn btn-secundario" id="btnReanudar" type="button" hidden>Reanudar examen guardado</button>
+          <button class="btn btn-texto" id="btnBorrarProgreso" type="button" hidden>Eliminar progreso guardado</button>
+        </div>
+        <p class="nota-local">El avance se guarda únicamente en este navegador y dispositivo.</p>
+      </div>
+    </section>
+
+    <section id="simulador" class="simulador" hidden>
+      <header class="encabezado-examen">
+        <div class="dato-superior"><span class="dato-label">Alumno</span><strong id="nombreVisible">—</strong></div>
+        <div class="dato-superior"><span class="dato-label">Pregunta</span><strong id="contador">0 de 0</strong></div>
+        <div class="dato-superior dato-tiempo"><span class="dato-label">Tiempo restante</span><strong id="tiempo">90:00</strong></div>
+      </header>
+
+      <div class="progreso-contenedor" aria-label="Progreso del examen">
+        <div class="progreso-texto"><span>Progreso</span><strong id="textoProgreso">0%</strong></div>
+        <div class="barra"><div id="barraProgreso" class="barra-progreso"></div></div>
+      </div>
+
+      <article id="contenidoPregunta" class="tarjeta-pregunta" aria-live="polite"></article>
+
+      <nav class="navegacion-preguntas" aria-label="Navegación de preguntas">
+        <button class="btn btn-secundario" id="btnAnterior" type="button">← Anterior</button>
+        <button class="btn btn-secundario" id="btnSiguiente" type="button">Siguiente →</button>
+        <button class="btn btn-finalizar" id="btnFinalizar" type="button">Finalizar examen</button>
+      </nav>
+      <p class="nota-local nota-centro">Tus respuestas se guardan automáticamente en este navegador.</p>
+    </section>
+
+    <section id="pantallaResultado" class="pantalla-resultado" hidden>
+      <article id="resultado" class="tarjeta-resultado"></article>
+    </section>
+  </main>
+  <script>
+    // El estado se controla desde js/simulador.js
+  </script>
+</body>
+</html>
